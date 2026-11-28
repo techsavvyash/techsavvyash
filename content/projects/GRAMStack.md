@@ -7,7 +7,7 @@ tags:
     - gov-tech
 ---
 
-[GRAMStack](https://github.com/theflywheel/GRAMStack) is a read-only, consent-first layer that lets programmes read a person's data from India's public registries, with that person's approval. I built it as a side project with friends at [TheFlywheel](https://github.com/theflywheel), and it is open source.
+[GRAMStack](https://github.com/theflywheel/GRAMStack) is a read-only, consent-first layer that lets programmes read a person's data from India's public registries, with that person's approval. I built it as a side project with friends at [TheFlywheel](https://github.com/theflywheel), and it is open source. The full design, specs and SDK guides are in the [docs](https://docs.gramstack.try-dough.com/).
 
 ## What it helps with
 
@@ -23,7 +23,7 @@ It is deliberately narrow. It never writes to a registry and never keeps copies 
 
 ## The auth design
 
-The core idea is that logging in proves very little on its own. GRAMStack splits "can this app see this data" into separate questions, and a different part of the system answers each one.
+The core idea is that logging in proves very little on its own. The docs cover [authentication](https://docs.gramstack.try-dough.com/architecture/03-authentication) and [authorization](https://docs.gramstack.try-dough.com/architecture/05-authorization) in full. GRAMStack splits "can this app see this data" into separate questions, and a different part of the system answers each one.
 
 **Who is the app?** Apps authenticate with OAuth client credentials through [Ory Hydra](https://www.ory.sh/hydra/). The gateway works out who the caller is from token introspection, never from anything in the request body. When data is actually fetched, the call has to come over mTLS with the app's registered certificate, and the grant is bound to that certificate. A leaked grant is useless to anyone else.
 
@@ -31,21 +31,44 @@ The core idea is that logging in proves very little on its own. GRAMStack splits
 
 **Is this record theirs?** Signing in doesn't make someone the owner of a record. Each registry's adapter checks that the person is who the record belongs to, using a method the registry itself approves. The gateway only ever gets back an opaque handle, never the data.
 
-**Did they agree?** The person sees a notice with the exact fields, the purpose and how long the app may keep the data, and approves or rejects it as a whole. There is no partial approval: if an app wants less, it cancels and asks again. Approval produces a signed consent record, and the person can see their history and withdraw later.
+**Did they agree?** The person approves or rejects an exact notice, and the approval becomes a signed consent record. This is covered in detail below.
 
 **What can the app actually do?** The app gets a short-lived, signed grant, valid for at most five minutes and usable once. It is scoped to one registry, one resource, the exact approved fields and one purpose. Single use is enforced in Postgres: if two requests race to use the same consent, exactly one gets through. If a withdrawal and a retrieval race, whichever commits first wins.
 
 On top of that, each registry signs its own access policy offline. The gateway only holds the registry's public key, so it can't widen what a registry has allowed.
 
-## How registries plug in
+## How consent works
 
-The point of a common protocol is that an app integrates once, and each registry integrates once, instead of building a separate integration for every pair.
+Consent in GRAMStack is a record of one specific decision, not a checkbox. ([Consent design](https://docs.gramstack.try-dough.com/architecture/04-consent), [consent spec](https://docs.gramstack.try-dough.com/developers/specifications/core/consent).)
 
-- **Registries plug in through adapters.** An adapter is a small service run for that registry, built with the [Go adapter SDK](https://github.com/theflywheel/GRAMStack/tree/main/sdk/go/adapter). It declares which resource and fields it serves, how it verifies a person, and how it reads a record. The gateway has no registry-specific code; it loads approved adapters from configuration and checks their published keys.
-- **Apps see one API whatever the registry.** Create a request, wait for the person's consent, get a grant, retrieve. The [application SDKs](https://github.com/theflywheel/GRAMStack/tree/main/sdk) in Go, Python and JavaScript wrap that flow.
-- **The contracts are versioned specs.** The API, the adapter contract, consent, grants, evidence and the request lifecycle are all published as [OpenAPI and JSON Schema](https://docs.gramstack.try-dough.com/), and a conformance package checks an adapter against them. A new registry implements the same contract as every other one.
-- **Every release leaves evidence.** The adapter signs a record of what was released and under which consent and grant. The gateway anchors a hash of it on a [[blogs/dedi-node|DeDi node]] and checks the inclusion proof. The registry, the app and the person can later show what was shared, and the public log itself holds none of the data.
+**The notice is exact.** Before deciding, the person sees who is asking, which registry the data comes from, the exact fields, the purpose, that the access is single-use, how long the app may keep the data and how to withdraw. The notice is stored word for word, and its hash is part of everything that follows. What the person approved can't be changed later.
+
+**The decision is bound to the person and the request.** The person has to tick a confirmation box and submit. The decision is tied to the request's hash, the notice's hash and the signed-in person, taken from the server-side session and never from the browser. Approving or rejecting is all or nothing. If an app wants fewer fields, it cancels and starts a new request with a fresh notice; nothing carries over.
+
+**Approval isn't usable until it's signed.** An approval is first recorded, then a background worker signs it into a consent artefact (ES256). Only then does the consent become active. If signing fails, the approval exists but nothing can use it.
+
+**It can be used once.** An active consent can be redeemed exactly once. The redemption is reserved in a single Postgres transaction under a row lock, so two concurrent attempts can't both get through. A failure after that point never makes the consent usable again.
+
+**It can be withdrawn.** The person can withdraw until the data has been fetched. Withdrawal and redemption lock the same row, so whichever commits first wins. Withdrawal stops future use but can't recall data already released, and the docs say so plainly. An app cancelling its own request is recorded separately from a person withdrawing.
+
+**It leaves a trail the person can see.** The person can download a receipt for each decision, view their consent history after signing in again (that history is kept per registry), and raise access, correction or grievance requests about a past disclosure. ([Post-disclosure profile](https://docs.gramstack.try-dough.com/developers/specifications/profiles/post-disclosure).)
+
+## How sharing across registries works
+
+GRAMStack gives every registry the same contract, so an app and a registry each integrate once instead of building a custom integration for every pair. ([Architecture](https://docs.gramstack.try-dough.com/architecture/02-architecture).)
+
+**One request, one registry.** Each request names exactly one registry, one resource and the exact fields. If an app needs data from two registries, say SHG membership from one and land records from another, it makes two requests and the person gives two separate consents. GRAMStack deliberately never matches a person's identities across registries and never joins their data. That is a design choice, not a missing feature.
+
+**Registries join through adapters.** A registry is connected by an adapter, a small service built with the [adapter SDK](https://docs.gramstack.try-dough.com/developers/adapters). The adapter declares the resource and fields it serves, verifies that a person owns a record using the registry's own method, and reads the record when there is a valid grant. The gateway has no registry-specific code. An operator approves each adapter once, which freezes its address, identity, resources and public keys. If an adapter later advertises new keys or resources, that never extends what it is allowed to do.
+
+**Registries set their own rules.** Each registry signs an access policy offline. The policy says which app may read which resource, which fields, for what purpose and for how long. It must require human consent and allow one disclosure per consent. The gateway checks every grant against the registry's current signed policy.
+
+**The adapter checks independently.** When an app retrieves data, the adapter verifies the grant itself, reserves the single use with the gateway, reads the source once and returns only the approved fields. It signs evidence of the release and has the gateway take custody of that evidence before any data goes out. ([State and evidence](https://docs.gramstack.try-dough.com/architecture/08-state-and-evidence).)
+
+**The evidence can be checked later.** The gateway anchors a hash of each piece of evidence on a [[blogs/dedi-node|DeDi node]] and checks the inclusion proof. The registry, the app and the person can later show what was shared and under which consent. The public log holds none of the data.
+
+**Everything is a versioned spec.** The API, the adapter contract, consent, grants, evidence and the request lifecycle are published as [OpenAPI and JSON Schema](https://docs.gramstack.try-dough.com/developers/specifications/), and a conformance package checks an adapter against them. Apps use the same calls whichever registry they're reading from, through [SDKs](https://docs.gramstack.try-dough.com/developers/sdks/) in Go, Python and JavaScript.
 
 ## Where it stands
 
-There's a working end-to-end [demo](https://sakhicredit-b9b69819.up.railway.app/) for the credit example. It uses real Hydra, the official eSignet with mock identities, a fictional LokOS source and a real DeDi node. The [capabilities list](https://github.com/theflywheel/GRAMStack/blob/main/DEMO-CAPABILITIES.md) says plainly what is real, what is simulated and what isn't supported. GRAMStack isn't integrated with the real LokOS and has no government credentials. The full architecture is at [docs.gramstack.try-dough.com](https://docs.gramstack.try-dough.com/).
+There's an end-to-end demo for the credit example, with a [walkthrough](https://docs.gramstack.try-dough.com/demos/sakhicredit/walkthrough). It uses real Hydra, the official eSignet with mock identities, a fictional LokOS source and a real DeDi node. The [capabilities list](https://docs.gramstack.try-dough.com/demos/sakhicredit/capabilities) says plainly what is real, what is simulated and what isn't supported. GRAMStack isn't integrated with the real LokOS and has no government credentials.
