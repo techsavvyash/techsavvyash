@@ -1,3 +1,83 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// /hireme
+.hireme-cta {
+  display: inline-block;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--light) !important;
+  font-weight: 600;
+  text-decoration: none;
+
+  &.secondary {
+    background: transparent;
+    color: var(--secondary) !important;
+    border: 1px solid var(--secondary);
+  }
+}
+
+.hireme-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+
+  & > div {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.4rem;
+    color: var(--secondary);
+  }
+
+  span {
+    font-size: 0.9rem;
+    color: var(--darkgray);
+  }
+}
+
+.hireme-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--lightgray);
+    border-top: 3px solid var(--secondary);
+    border-radius: 6px;
+  }
+
+  small {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gray);
+  }
+
+  strong {
+    font-size: 1.2rem;
+    margin: 0.15rem 0 0.35rem;
+  }
+
+  p {
+    flex: 1;
+    margin: 0 0 0.6rem;
+    font-size: 0.92rem;
+    color: var(--darkgray);
+  }
+
+  a {
+    font-size: 0.85rem;
+  }
+}
