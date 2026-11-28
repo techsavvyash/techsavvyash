@@ -133,6 +133,12 @@
       "commit": "2544fd13fa132493647480d8ce75f4432a6f1750",
       "installedAt": "2026-03-11T18:22:33.240Z"
     },
+    "note-properties": {
+      "source": "github:quartz-community/note-properties",
+      "resolved": "https://github.com/quartz-community/note-properties.git",
+      "commit": "353531585033528eef9faa7eb2f27e377db7fa14",
+      "installedAt": "2026-03-12T19:33:36.033Z"
+    },
     "obsidian-flavored-markdown": {
       "source": "github:quartz-community/obsidian-flavored-markdown",
       "resolved": "https://github.com/quartz-community/obsidian-flavored-markdown.git",
