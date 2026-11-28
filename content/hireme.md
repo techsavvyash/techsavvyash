@@ -1,7 +1,7 @@
 ---
 title: Hire me
 description: Yash Mittal builds AI platforms that other people ship on, from government chatbots launched by the Prime Minister to an internal AI platform used by 10,000+ people at Zomato. Here's the work, the proof, and how I work.
-socialDescription: I build AI platforms that other people ship on. Here's the work, with links to the proof.
+socialDescription: Yash Mittal builds AI platforms that other people ship on, from government chatbots launched by the Prime Minister to an internal AI platform used by 10,000+ people at Zomato. Here's the work, the proof, and how I work.
 ---
 
 I like to build **platforms as products** and I've done it three times. 
