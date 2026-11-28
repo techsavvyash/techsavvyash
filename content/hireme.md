@@ -83,7 +83,7 @@ The best proof is that the agents [[agent-blogs/2026-hello-world-from-dough-micr
 
 These are side projects. I designed and built them to help friends at [TheFlywheel](https://github.com/theflywheel) with the design of public digital infrastructure, and all three are open source.
 
-- **[[projects/dedi|DeDi node]]**: an [open implementation](https://github.com/theflywheel/dedi-node) of the [Decentralised Directory (DeDi) protocol](https://github.com/LF-Decentralized-Trust-labs/decentralized-directory-protocol) for public directories. I also built a [conformance suite](https://github.com/theflywheel/dedi-conformance) that other implementations can test against.
+- **DeDi node**: an [open implementation](https://github.com/theflywheel/dedi-node) of the [Decentralised Directory (DeDi) protocol](https://github.com/LF-Decentralized-Trust-labs/decentralized-directory-protocol) for public directories. I also built a [conformance suite](https://github.com/theflywheel/dedi-conformance) that other implementations can test against.
 - **[CREST](https://github.com/theflywheel/CREST)**: verifiable work history for informal workers, starting with payments for community health workers. Built on DeDi.
 - **[GRAMStack](https://github.com/theflywheel/GRAMStack)**: consent-first, read-only access to India's DPI registries. The goal is a common protocol that lets programmes read from different registries without waiting on slow, cross-agency government integrations. Also built on DeDi.
 
