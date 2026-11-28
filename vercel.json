@@ -5,5 +5,7 @@
       "source": "/resume",
       "destination": "/static/resume.pdf"
     }
-  ]
+  ],
+  "buildCommand": "npm run quartz -- plugin install && npm run quartz -- build",
+  "outputDirectory": "public"
 }

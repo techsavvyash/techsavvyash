@@ -1,3 +1,188 @@
 @use "./base.scss";
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&display=swap");
 
-// put your custom CSS here!
+body[data-slug="index"] {
+  --light: #101411;
+  --lightgray: #33493a;
+  --dark: #e0ebe1;
+  --darkgray: #b0beb3;
+  --gray: #a6b7aa;
+  --secondary: #a2efba;
+  --tertiary: #c8f6d5;
+  --highlight: #1c2a20;
+  color-scheme: dark;
+
+  .page {
+    max-width: 1100px;
+  }
+
+  .page > #quartz-body {
+    display: block;
+    padding: 0 clamp(1rem, 5vw, 3rem);
+  }
+
+  #quartz-body > .sidebar.left {
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    gap: 0.5rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  .sidebar.left .explorer,
+  .sidebar.left .darkmode,
+  .sidebar.left .readermode,
+  #quartz-body > .sidebar.right,
+  .page-header,
+  .center > hr {
+    display: none;
+  }
+
+  .page-title {
+    font: 600 1rem var(--codeFont);
+  }
+
+  .page-footer {
+    margin-top: 0;
+  }
+}
+
+.garden-home {
+  h1,
+  h2 {
+    font-family: "Pixelify Sans", var(--codeFont);
+    font-weight: 600;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 2.5rem);
+    padding-block: 1.25rem;
+  }
+
+  h1 {
+    color: var(--secondary);
+    font-size: clamp(2.75rem, 7.8vw, 5.7rem);
+    letter-spacing: -0.04em;
+  }
+
+  .opening p {
+    margin: 0.85rem 0 0;
+    max-width: 37ch;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+  }
+
+  .workshop {
+    margin: 0;
+  }
+
+  .workshop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 0;
+  }
+
+  .garden-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+    padding-block: 0.65rem;
+    border-block: 1px solid var(--lightgray);
+    color: var(--secondary);
+    font: 400 0.8rem var(--codeFont);
+  }
+
+  .garden-topics span {
+    padding: 0.3rem 0.45rem;
+    background: var(--highlight);
+  }
+
+  .garden-topics span::before {
+    content: "+";
+    margin-right: 0.35rem;
+  }
+
+  .writing {
+    padding-block: 1.3rem;
+  }
+
+  .writing h2 {
+    font-size: clamp(1.75rem, 4vw, 2.4rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .garden-shelves {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2.5vw, 1.6rem);
+  }
+
+  .garden-shelves section {
+    border-top: 1px solid var(--lightgray);
+    padding-top: 0.65rem;
+  }
+
+  .garden-shelves h3 {
+    font: 500 0.9rem var(--codeFont);
+    margin: 0;
+  }
+
+  .garden-shelves p {
+    margin: 0.45rem 0;
+  }
+
+  .garden-shelves ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .garden-shelves li a {
+    display: block;
+    padding-block: 0.3rem;
+  }
+
+  @media (max-width: 580px) {
+    .opening,
+    .garden-shelves {
+      grid-template-columns: 1fr;
+    }
+
+    .workshop img {
+      max-height: 205px;
+    }
+  }
+}
+
+.garden-sunrise {
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+
+  button {
+    color: var(--dark);
+    background: var(--light);
+    border: 1px solid var(--lightgray);
+    padding: 0.35rem 0.55rem;
+    font: 400 0.8rem var(--codeFont);
+    cursor: pointer;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: clamp(70px, 14vw, 125px);
+    image-rendering: pixelated;
+  }
+}

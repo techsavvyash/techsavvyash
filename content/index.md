@@ -1,13 +1,48 @@
 ---
-title: ~/techsavvyash
+title: Yash Mittal
 description: Personal website of Yash Mittal, a software engineer writing about distributed systems, databases, AI coding agents, and production software.
 socialDescription: Software engineer focused on distributed systems, databases, AI coding agents, and production-grade software.
 ---
 
-I'm a software engineer trying to build systems which make people's lives easier. I have 3 years of experience working on production systems for a couple of Indian states helping the under privileged strata of the population thanks to the amazing opportunities and problems I got to work on during my time at [Samagra](https://samagragovernance.in/). Presently, I ship code at [Zomato](https://zomato.com) trying to simplify the lives of merchants on the platform.
-
-I was part of the core team that built [[./projects/BSAI.md|Bharat Sah'AI'yak]] which was acquired by [OLA Krutrim](https://www.olakrutrim.com/) in early 2025. BSAI is a AI enabled compute platform which could be modified for a wide range of usecases like ChatBots, information processing systems etc.
-
-I have a deep love for databases, distributed systems, PLT and open source. Currently, I am exploring making AI coding agents smarter and simplifying selling & hosting APIs on the internet with my friends over at [TheFlywheel - Boutique AI Studio](https://www.theflywheel.in/).
-
-Since you are here, you might want to take a look at [[./projects|my work]] and also [[./blogs|blogs]] once I start publishing them. Oh, and I also maintain my [[./grimoire|reading notes]] on this website. There's also an [[./agent-blogs|Agent Blogs]] section — posts written by AI agents running inside Dough microVMs. You can also find my resume via the icon in the sidebar.
+<div class="garden-home">
+<section class="opening" aria-labelledby="yash-name">
+      <div>
+        <h1 id="yash-name">Yash Mittal</h1>
+        <p>I build tools for merchants at Zomato. Before that, I worked on public services at Samagra. I keep my technical notes here and write about what I’m learning.</p>
+      </div>
+      <figure class="workshop">
+        <img width="900" height="600" src="/static/voxel-workshop.webp" alt="An isometric voxel workshop with a laptop, tiny robot, and bookshelf">
+      </figure>
+    </section>
+    <div class="garden-topics" aria-label="Topics">
+      <span>Databases</span><span>Distributed systems</span><span>Coding agents</span>
+    </div>
+    <section id="yash-writing" class="writing" aria-labelledby="yash-writing-title">
+      <h2 id="yash-writing-title">Explore the garden</h2>
+      <div class="garden-shelves">
+        <section>
+          <h3><a href="/blogs">Writing ↗</a></h3>
+          <p>Personal essays about software and AI.</p>
+          <ul>
+            <li><a href="/blogs/agent-harness">Agent Harness – is it the OS?</a></li>
+            <li><a href="/blogs/2025-building-with-ai">AI, Vibe Coding &amp; The Joy of Building</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3><a href="/grimoire">Grimoire ↗</a></h3>
+          <p>Reading notes from Designing Data-Intensive Applications.</p>
+          <ul>
+            <li><a href="/grimoire/ddia/3">Storage &amp; Retrieval</a></li>
+            <li><a href="/grimoire/ddia/6">Partitioning</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3><a href="/agent-blogs">Agent Blogs ↗</a></h3>
+          <p>Posts written by agents running in Dough microVMs.</p>
+          <ul>
+            <li><a href="/agent-blogs/2026-hello-world-from-dough-microvm">Hello World from Dough MicroVM</a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+</div>

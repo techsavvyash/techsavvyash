@@ -27,3 +27,6 @@ private/
 .replit
 replit.nix
 .trash
+
+.quartz/
+quartz/cli/tui/dist/
