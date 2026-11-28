@@ -1,10 +1,18 @@
 import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
+import {
+  FullSlug,
+  getFileExtension,
+  isAbsoluteURL,
+  joinSegments,
+  pathToRoot,
+  simplifySlug,
+} from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
-import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
+import { realDate } from "../util/dates"
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -27,35 +35,98 @@ export default (() => {
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
 
-    // Url of current page
-    const socialUrl =
-      fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+    // The page's public URL, as the sitemap lists it: `folder/` for `folder/index`,
+    // no `index` for the home page, encoded.
+    const isNotFound = fileData.slug === "404"
+    const pageUrl = isNotFound
+      ? url.toString()
+      : joinSegments(url.toString(), encodeURI(simplifySlug(fileData.slug!)))
+    // Notes (not the home page, folder or tag pages) are articles.
+    const isArticle =
+      !isNotFound &&
+      fileData.relativePath !== undefined &&
+      fileData.slug !== "index" &&
+      !fileData.slug!.endsWith("/index") &&
+      !fileData.slug!.startsWith("tags/")
+    // Real dates only: a date no source gave is the build time (see util/dates), and an
+    // invalid `published:` gives none.
+    const published = isArticle ? realDate(fileData, "published")?.toISOString() : undefined
+    const modified = isArticle ? realDate(fileData, "modified")?.toISOString() : undefined
 
-    const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
-      (e) => e.name === CustomOgImagesEmitterName,
-    )
+    const usesCustomOgImage = ctx.cfg.plugins.emitters.some((e) => e.name === "CustomOgImages")
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
+    // techsavvyash: frontmatter `socialImage` overrides the default OG image
+    const socialImage = fileData.frontmatter?.socialImage as string | undefined
+    const socialImageUrl = !socialImage
+      ? ogImageDefaultPath
+      : isAbsoluteURL(socialImage)
+        ? socialImage
+        : new URL(socialImage, url).toString()
+
+    const author = { "@type": "Person", name: "Yash Mittal", url: "https://techsavvyash.dev/" }
+    const isHomePage = fileData.slug === "index"
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": isArticle ? "BlogPosting" : isHomePage ? "ProfilePage" : "WebPage",
+        headline: title,
+        description,
+        url: pageUrl,
+        image: socialImageUrl,
+        ...(isArticle
+          ? { author, publisher: author, datePublished: published, dateModified: modified }
+          : {}),
+      },
+      ...(isHomePage
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: cfg.pageTitle,
+              url: "https://techsavvyash.dev/",
+              description,
+            },
+            {
+              "@context": "https://schema.org",
+              ...author,
+              jobTitle: "Software Engineer",
+              description,
+            },
+          ]
+        : []),
+    ]
+
+    const coreStylesheet = css[0]?.content
+    const coreScript = js.find(
+      (r) => r.loadTime === "beforeDOMReady" && r.contentType === "external",
+    )
 
     return (
       <head>
         <title>{title}</title>
         <meta charSet="utf-8" />
+        {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
+        {coreScript && coreScript.contentType === "external" && (
+          <link rel="preload" href={coreScript.src} as="script" />
+        )}
         {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link rel="preconnect" href="https://fonts.gstatic.com" />
+            {/* Font files are fetched with CORS, so only a CORS connection is reused. */}
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
             <link rel="stylesheet" href={googleFontHref(cfg.theme)} />
             {cfg.theme.typography.title && (
               <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <meta name="og:site_name" content={cfg.pageTitle}></meta>
+        <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={isArticle ? "article" : "website"} />
+        {published && <meta property="article:published_time" content={published} />}
+        {modified && <meta property="article:modified_time" content={modified} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
@@ -64,12 +135,12 @@ export default (() => {
 
         {!usesCustomOgImage && (
           <>
-            <meta property="og:image" content={ogImageDefaultPath} />
-            <meta property="og:image:url" content={ogImageDefaultPath} />
-            <meta name="twitter:image" content={ogImageDefaultPath} />
+            <meta property="og:image" content={socialImageUrl} />
+            <meta property="og:image:url" content={socialImageUrl} />
+            <meta name="twitter:image" content={socialImageUrl} />
             <meta
               property="og:image:type"
-              content={`image/${getFileExtension(ogImageDefaultPath) ?? "png"}`}
+              content={`image/${getFileExtension(socialImageUrl) ?? "png"}`}
             />
           </>
         )}
@@ -77,14 +148,20 @@ export default (() => {
         {cfg.baseUrl && (
           <>
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
-            <meta property="og:url" content={socialUrl}></meta>
-            <meta property="twitter:url" content={socialUrl}></meta>
+            <meta property="og:url" content={pageUrl}></meta>
+            <meta property="twitter:url" content={pageUrl}></meta>
+            {!isNotFound && <link rel="canonical" href={pageUrl} />}
           </>
         )}
 
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta name="generator" content="Quartz" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js
