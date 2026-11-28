@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "resume": {
+      "source": "./plugins/resume",
+      "resolved": "./plugins/resume",
+      "commit": "local",
+      "installedAt": "2026-11-28T11:54:11.097Z"
+    }
+  }
+}

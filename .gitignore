@@ -1,22 +1,5 @@
-# build output
-dist/
-
-# dependencies
-node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
 .DS_Store
+.gitignore
 node_modules
 public
 prof
@@ -26,4 +9,8 @@ tsconfig.tsbuildinfo
 private/
 .replit
 replit.nix
-.trash
+.quartz/
+quartz/cli/tui/dist/
+.turbo/
+.vercel
+.env*

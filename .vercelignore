@@ -1,0 +1,6 @@
+node_modules
+.quartz
+public
+.env*
+.DS_Store
+prof
