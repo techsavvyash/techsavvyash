@@ -13,4 +13,5 @@ if [ "$(git rev-parse --is-shallow-repository)" != false ]; then
 fi
 
 npx quartz plugin install
-npx quartz build
+# Vercel builds in UTC; show dates as they were in IST, where the posts were written.
+TZ=Asia/Kolkata npx quartz build
