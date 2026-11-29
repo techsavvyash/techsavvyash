@@ -2,8 +2,8 @@
 
 // put your custom CSS here!
 
-// /hireme
-.hireme-cta {
+// /get-in-touch
+.get-in-touch-cta {
   display: inline-block;
   margin: 0.25rem 0.5rem 0.25rem 0;
   padding: 0.5rem 1rem;
@@ -20,7 +20,7 @@
   }
 }
 
-.hireme-stats {
+.get-in-touch-stats {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 0.75rem;
@@ -43,7 +43,7 @@
   }
 }
 
-.hireme-platforms {
+.get-in-touch-platforms {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 0.75rem;
