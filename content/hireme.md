@@ -45,6 +45,13 @@ Models are rarely the hard part but measuring their quality and steering them by
 
 I started my career on India's digital public goods, and it shaped how I build. I worked on [[projects/beckn|Beckn]] for crop loans in Odisha, on [[projects/rcw|W3C Verifiable Credentials]] that I [contributed upstream to Sunbird RC](https://github.com/Sunbird-RC/sunbird-rc-core/commits/release-2.0.0/?author=techsavvyash), and, most recently, on [three open-source DPI systems](#open-source-dpi-for-friends-at-theflywheel), built as side projects.
 
+## How I work
+
+- **I own what ships, including what AI writes.** I use coding agents every day, and I review their output like it's mine, [[blogs/2025-building-with-ai|because it is]].
+- **I don't need much hand-holding.** I owned two state chatbots in my first full-time role, delivered a state rollout for a Chief Minister, and led 3 interns from spec to production on [[projects/oidc|OIDC-Lite]].
+- **I grow fast.** I graduated in 2024 as [gold medalist, first in my class](/static/resume.pdf) at NIT Kurukshetra, and was promoted from SDE 1 to SDE 2 twice: in 4 months at SamagraX, and in 10 at Zomato.
+- **I teach.** I mentored two [Code for GovTech](https://codeforgovtech.in/) cohorts on my own framework, [[projects/stencil|Stencil]], and on cQube.
+
 ## The work, in depth
 
 ### Bharat Sah'AI'yak: from one state's farmers to the Maha Kumbh (2023–2025)
@@ -89,12 +96,7 @@ These are side projects. I designed and built them to help friends at [TheFlywhe
 
 Most of what I know, I learned by tinkering: building a small version of something until it makes sense. That's where [[projects/oidc|OIDC-Lite]] and [[projects/stencil|Stencil]] came from too.
 
-## How I work
 
-- **I own what ships, including what AI writes.** I use coding agents every day, and I review their output like it's mine, [[blogs/2025-building-with-ai|because it is]].
-- **I don't need much hand-holding.** I owned two state chatbots in my first full-time role, delivered a state rollout for a Chief Minister, and led 3 interns from spec to production on [[projects/oidc|OIDC-Lite]].
-- **I grow fast.** I graduated in 2024 as [gold medalist, first in my class](/static/resume.pdf) at NIT Kurukshetra, and was promoted from SDE 1 to SDE 2 twice: in 4 months at SamagraX, and in 10 at Zomato.
-- **I teach.** I mentored two [Code for GovTech](https://codeforgovtech.in/) cohorts on my own framework, [[projects/stencil|Stencil]], and on cQube.
 
 ## What I'm looking for
 
