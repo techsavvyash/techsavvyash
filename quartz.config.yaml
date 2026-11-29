@@ -50,12 +50,18 @@ plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
     options:
-      defaultDateType: modified
+      defaultDateType: created
       priority:
         - frontmatter
         - git
         - filesystem
     order: 10
+  - source: ./plugins/git-dates
+    enabled: true
+    order: 11
+    layout:
+      position: beforeBody
+      priority: 21
   - source: "@quartz-community/syntax-highlighting"
     enabled: true
     options:

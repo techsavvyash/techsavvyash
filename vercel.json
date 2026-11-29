@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npx quartz plugin install && npx quartz build",
+  "buildCommand": "if [ \"$(git rev-parse --is-shallow-repository)\" = true ]; then git fetch --unshallow --quiet origin || git fetch --unshallow --quiet https://github.com/techsavvyash/techsavvyash.git; fi; [ \"$(git rev-parse --is-shallow-repository)\" = false ] || { echo 'Shallow clone: refusing to build with wrong post dates'; exit 1; }; npx quartz plugin install && npx quartz build",
   "outputDirectory": "public",
   "cleanUrls": true,
   "redirects": [
