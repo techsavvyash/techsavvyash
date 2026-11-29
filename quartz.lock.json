@@ -1,6 +1,12 @@
 {
   "version": "1.0.0",
   "plugins": {
+    "git-dates": {
+      "source": "./plugins/git-dates",
+      "resolved": "./plugins/git-dates",
+      "commit": "local",
+      "installedAt": "2026-11-28T19:41:15.458Z"
+    },
     "resume": {
       "source": "./plugins/resume",
       "resolved": "./plugins/resume",

@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npx quartz plugin install && npx quartz build",
+  "buildCommand": "bash scripts/vercel-build.sh",
   "outputDirectory": "public",
   "cleanUrls": true,
   "redirects": [
