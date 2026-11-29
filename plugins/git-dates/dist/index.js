@@ -56,18 +56,42 @@ const GitDates = () => ({
 const fmt = (d, locale) =>
   d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "2-digit" })
 
-const UpdatedDate = ({ fileData, cfg, displayClass }) => {
-  const { created, modified } = fileData.dates ?? {}
-  if (!fileData.text || !created || !modified) return null
+const time = (d, locale) => jsx("time", { datetime: d.toISOString(), children: fmt(d, locale) })
+
+// Replaces @quartz-community/content-meta:
+// "Apr 11, 2026 (last updated Apr 12, 2026), 3 min read"
+const PostMeta = ({ fileData, cfg, displayClass }) => {
+  const text = fileData.text
+  if (!text) return null
   const locale = cfg.locale || "en-US"
-  if (fmt(created, locale) === fmt(modified, locale)) return null
+  const { created, modified } = fileData.dates ?? {}
+  const parts = []
+  if (created) {
+    const updated = modified && fmt(created, locale) !== fmt(modified, locale)
+    parts.push(
+      jsx("span", {
+        children: updated
+          ? [time(created, locale), " (last updated ", time(modified, locale), ")"]
+          : time(created, locale),
+      }),
+    )
+  }
+  // same rule as reading-time: 200 words per minute, rounded up
+  const words = text.trim().split(/\s+/).filter(Boolean).length
+  parts.push(jsx("span", { children: `${Math.ceil(words / 200)} min read` }))
   return jsx("p", {
-    class: ["content-meta", "updated-date", displayClass].filter(Boolean).join(" "),
-    children: ["Updated ", jsx("time", { datetime: modified.toISOString(), children: fmt(modified, locale) })],
+    "show-comma": true,
+    class: ["content-meta", displayClass].filter(Boolean).join(" "),
+    children: parts,
   })
 }
+PostMeta.css = `
+.content-meta { margin-top: 0; color: var(--darkgray); }
+.content-meta[show-comma=true] > *:not(:last-child) { margin-right: 8px; }
+.content-meta[show-comma=true] > *:not(:last-child)::after { content: ","; }
+`
 
-const UpdatedDateConstructor = () => UpdatedDate
+const PostMetaConstructor = () => PostMeta
 
 export default GitDates
-export { UpdatedDateConstructor as UpdatedDate }
+export { PostMetaConstructor as PostMeta }

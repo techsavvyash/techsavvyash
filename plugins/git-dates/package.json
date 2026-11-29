@@ -15,10 +15,10 @@
     "category": ["transformer", "component"],
     "quartzVersion": ">=5.3.0",
     "components": {
-      "UpdatedDate": {
-        "displayName": "Updated Date",
+      "PostMeta": {
+        "displayName": "Post Meta",
         "defaultPosition": "beforeBody",
-        "defaultPriority": 21
+        "defaultPriority": 20
       }
     }
   },

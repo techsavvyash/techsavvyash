@@ -61,7 +61,7 @@ plugins:
     order: 11
     layout:
       position: beforeBody
-      priority: 21
+      priority: 20
   - source: "@quartz-community/syntax-highlighting"
     enabled: true
     options:
@@ -155,7 +155,7 @@ plugins:
       position: beforeBody
       priority: 10
   - source: "@quartz-community/content-meta"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 20
