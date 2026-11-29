@@ -1,5 +1,7 @@
 ---
-title: Hire me
+title: Working Style
+aliases:
+  - hireme
 description: Yash Mittal builds AI platforms that other people ship on, from government chatbots launched by the Prime Minister to an internal AI platform used by 10,000+ people at Zomato. Here's the work, the proof, and how I work.
 socialDescription: Yash Mittal builds AI platforms that other people ship on, from government chatbots launched by the Prime Minister to an internal AI platform used by 10,000+ people at Zomato. Here's the work, the proof, and how I work.
 ---
@@ -9,7 +11,7 @@ I like to build **platforms as products** and I've done it three times.
 - [Ether](https://www.ether.dev) is the internal AI platform at Zomato used by [10,000+ employees](https://www.linkedin.com/posts/anupriyasingh-_ether-eternal-openaidevday-activity-7518634792834527233-_sRu). In an operations-heavy company, the product delivered business optimizations worth around $1M within the first quarter of going live.
 - [Dough](https://try-dough.com), which I am building as a side project because I believe it represents the future of software engineering. It serves as my playground for understanding agent behavior and exploring remote agents—especially helpful for optimizing my time while traveling since I travel very often.
 
-<div class="hireme-platforms">
+<div class="get-in-touch-platforms">
 <div>
 <small>2023 – 2025 · Founding team</small>
 <strong>Bharat Sah'AI'yak</strong>
@@ -109,6 +111,6 @@ Most of what I know, I learned by tinkering: building a small version of somethi
 
 If that sounds like your team, I'd love to hear what you're building.
 
-<a class="hireme-cta" href="mailto:techsavvyash@gmail.com">Email me</a> <a class="hireme-cta secondary" href="/static/resume.pdf">Download resume (PDF)</a>
+<a class="get-in-touch-cta" href="mailto:techsavvyash@gmail.com">Email me</a> <a class="get-in-touch-cta secondary" href="/static/resume.pdf">Download resume (PDF)</a>
 
 [LinkedIn](https://www.linkedin.com/in/yash-mittal-446747136) · [GitHub](https://github.com/techsavvyash) · [techsavvyash@gmail.com](mailto:techsavvyash@gmail.com)
