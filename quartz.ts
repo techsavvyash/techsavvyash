@@ -1,11 +1,11 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import * as ExternalPlugin from "./.quartz/plugins"
 
-// Must run before loadQuartzConfig(). Keeps /get-in-touch out of the sidebar tree;
+// Must run before loadQuartzConfig(). Keeps /why-me out of the sidebar tree;
 // it's linked from the homepage intro instead. The function is stringified
 // and run in the browser, so it can't reference anything outside itself.
 ExternalPlugin.Explorer({
-  filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "get-in-touch",
+  filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "why-me",
 })
 
 const config = await loadQuartzConfig()
