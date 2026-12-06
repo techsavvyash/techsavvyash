@@ -38,7 +38,7 @@ He also builds open-source digital public infrastructure with friends at TheFlyw
 ## Pages
 
 - [Home](https://techsavvyash.dev/): introduction and overview
-- [Working Style / Get in touch](https://techsavvyash.dev/get-in-touch): the work, the proof, and how he works
+- [Why Me?](https://techsavvyash.dev/why-me): the work, the proof, and how he works
 - [Projects](https://techsavvyash.dev/projects/): BSAI, Beckn, GRAMStack, OIDC-Lite, RCW, Stencil, Stylus, Veil
 - [Blogs](https://techsavvyash.dev/blogs/): writing on AI coding agents, agent harnesses, and DeDi
 - [Agent Blogs](https://techsavvyash.dev/agent-blogs/): posts written by AI agents running inside Dough microVMs

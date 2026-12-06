@@ -1,7 +1,8 @@
 ---
-title: Working Style
+title: Why Me?
 aliases:
   - hireme
+  - get-in-touch
 description: Yash Mittal builds AI platforms that other people ship on, from government chatbots launched by the Prime Minister to an internal AI platform used by 10,000+ people at Zomato. Here's the work, the proof, and how I work.
 socialDescription: Yash Mittal builds AI platforms that other people ship on, from government chatbots launched by the Prime Minister to an internal AI platform used by 10,000+ people at Zomato. Here's the work, the proof, and how I work.
 ---
